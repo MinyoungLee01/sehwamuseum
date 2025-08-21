@@ -1,0 +1,780 @@
+@charset "utf-8";
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+* {
+    font-family: "Roboto Condensed", "Pretendard", sans-serif;
+    word-break: keep-all;
+    /* 단어단위줄바꿈 */
+}
+li {
+    list-style: none;
+}
+a {
+    display: block;
+    text-decoration: none;
+    color: #131313;
+}
+h1, h2, h3, h4, h5, h6, p, a{
+    color: #131313;
+}
+/* 헤더영역 시작*/
+/* 상단 고정 메뉴 배치 */
+header .fixedmenu {
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    z-index: 9;
+    margin: 21px 32px;
+}
+/* 좌측메인메뉴 */
+nav>ul {
+    display: flex;
+    transform: translate(-6.5px, -5px);
+    /* 마진값 위해서 기준점 이동... 이게맞나;*/
+}
+
+nav>ul>li {
+    position: relative;
+    /* 서브메뉴 기준점 */
+}
+nav>ul>li>a {
+    display: block;
+    font-size: 38.5px;
+    font-weight: 700;
+    color: #131313;
+    border: 3px solid red;
+    padding: 0px 8px;
+    margin: 5px 5.5px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+li .first {
+    border-color: #bfbfbf;
+}
+
+li .second {
+    border-color: #67c6dd;
+}
+
+li .third {
+    border-color: #ff0001;
+}
+
+li .fourth {
+    border-color: #ffb316;
+}
+
+li .fifth {
+    border-color: #81280a;
+}
+nav>ul>li:hover>.hover {
+    border-radius: 50%;
+    padding: 5px 13.5px;
+    margin: 0 0;
+    border: 3px solid #131313;
+    background-color: #fff;
+}
+/* 좌측서브메뉴 */
+nav>ul ul {
+    position: absolute;
+    /* 부모 li에 relative 줌 */
+    left: 7px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .3s;
+}
+nav>ul ul.top {
+    top: 53px;
+    transition: all .2s;
+}
+nav>ul>li:hover>ul {
+    top: 63px;
+    opacity: 1;
+    visibility: visible;
+}
+nav>ul ul li a {
+    display: block;
+    width: max-content;
+    background-color: #FFFFFF;
+    border: 3px solid #131313;
+    padding: 3px 8px;
+    font-size: 23.5px;
+    font-weight: 900;
+    margin: 5px 0;
+}
+nav>ul ul li a:hover {
+    background-color: #131313;
+    color: white;
+}
+/* 우측버튼 */
+.fixedmenu .right {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    right: 32px;
+    /* 오른쪽에 붙이려니까 fixed 쓰게됨.왜? */
+}
+.fixedmenu .right .lang {
+    font-size: 23px;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.8);
+    height: 52px;
+    width: 52px;
+    border: 3px solid #131313;
+    border-radius: 50%;
+}
+.fixedmenu .right .menubtn {
+    font-size: 38.5px;
+    font-weight: 700;
+    color: black;
+    border: 3px solid #131313;
+    padding: 0px 7px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+.fixedmenu button {
+    cursor: pointer;
+}
+/* 히든메뉴영역 */
+    .hiddenmenu {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100%;
+        font-size: 36px;
+        font-weight: 600;
+        background: linear-gradient(148deg, #ff0001, #ffb316, #67c6dd, #ff0001);
+        background-size: 800% 800%;
+        animation: gradient 23s ease infinite;
+        transform: translate(0, -100%);
+        opacity: 0;
+        transition: .3s;
+    }
+    @keyframes gradient {
+        0% {
+            background-position: 18% 0%;
+        }
+        50% {
+            background-position: 83% 100%;
+        }
+        100% {
+            background-position: 18% 0%;
+        }
+    }
+    .hiddenmenu.slide {
+        transform: translate(0, 0);
+        opacity: 100;
+    }
+    body.hidden {
+        overflow: hidden;
+    }
+    .hiddenmenu > ul {
+        margin: 0 32px;
+    }
+    .hiddenmenu > ul > li {
+        position: relative;
+        margin: 0 auto;
+        padding: 9px 0 ;
+        border-bottom: 0.2rem solid #131313;
+    }
+        .hiddenmenu > ul > li:nth-child(4) {
+            border: none;
+        }
+    .hiddenmenu > ul > li > ul {
+        position: absolute;
+        top: 16px; left: 474px;
+    }
+    .hiddenmenu > ul > li > ul > li {
+        float: left;
+        display: block;
+        font-size: 25.7px;
+        font-weight: 900;
+    }
+    .hiddenmenu > ul > li > ul > li > a {
+        margin: 0 15px;
+    }
+
+    .xbtn {
+        position: fixed;
+        right: 20px; top: 5px;
+        transform: rotate(45deg) scale(0.65);
+    }
+    .xbtn:hover {
+        cursor: pointer;
+    }
+    .xbtn > * {
+        float: left;
+    }
+    .xleft .x {
+        border-right: 2px solid #131313;
+        width: 25px;
+        height: 25px;
+    }
+    .xleft .x:nth-child(1), .xright .x:nth-child(1) {
+        border-bottom: 2px solid #131313;
+        width: 25px;
+        height: 25px;
+    }
+    .xleft .x:nth-child(2), .xright .x:nth-child(2) {
+        border-top: 2px solid #131313;
+        width: 25px;
+        height: 25px;
+    }
+    .xright .x {
+        border-left: 2px solid #131313;
+        width: 25px;
+        height: 25px;
+    }
+ 
+/* 헤더 텍스트 너무이상해 */
+/* 스크롤이벤트/블랜드모드 */
+.headtext {
+    position: fixed;
+    top: 54px;
+    left: 24px;
+    font-size: 9.68vw;
+    font-weight: 400;
+    color: white;
+    mix-blend-mode: difference;
+}
+.headtext:hover {
+    cursor: default;
+}
+/* 메인영역 시작 */
+.homeimg {
+    height: 100vh;
+    width: 100%;
+    background: url(../images/main.jpg) no-repeat center/cover;
+    top: 0;
+    z-index: -9;
+}
+.homeimg:hover {
+    cursor: pointer;
+}
+.homeimg .textbox {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    bottom: 65px;
+    left: 32px;
+    padding: 19px 26px;
+    padding-bottom: 26px;
+}
+.homeimg .textbox h2 {
+    color: #FFFFFF;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.homeimg .textbox h3 {
+    font-family: 'Roboto';
+    font-size: 19px;
+    font-weight: 600;
+    color: #999999;
+    margin-top: 3.5px;
+}
+/* 공지사항 */
+.flowtext a {
+    width: 100%;
+    background-color: #131313;
+    overflow: hidden;
+}
+/* 호버시 멈추기 필요 */
+.flowtext h3 {
+    position: relative;
+    width: max-content;
+    font-size: 21px;
+    font-weight: 700;
+    color: #FFFFFF;
+    padding: 14px;
+    animation: flow 10s linear infinite;
+}
+.flowtext h3:hover {
+    animation-play-state: paused;
+}
+@keyframes flow {
+    from {
+        right: 0;
+    }
+    to {
+        right: 440px;
+    }
+}
+.flowtext h3 span {
+    margin: 0 30px;
+}
+/* 메인 컨텐츠 영역 시작 */
+.contents .inner {
+    max-width: 1600px;
+    margin: 16px auto;
+}
+/* 컨텐츠 타이틀 영역 */
+.contents .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.contents h2 {
+    font-size: 38.5px;
+    font-weight: 700;
+    padding-bottom: 21px;
+}
+.contents .title .more {
+    position: relative;
+    top: -18px;
+    left: -2px;
+}
+.contents .title .more a {
+    display: flex;
+}
+.contents .title .more p {
+    font-size: 19px;
+    font-weight: 600;
+    font-family: 'Pretendard';
+    color: #131313;
+}
+.contents .title .more .arrow {
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #131313;
+    border-right: 2px solid #131313;
+    transform: rotate(45deg); 
+}
+.arrowbox {
+    transform: translate(0, 7px);
+    margin-left: 4px;
+}
+/* 전시,프로그램 영역 */
+.eachcontent {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 14px;
+}
+.eachcontent a {
+    width: 20%;
+    position: relative;
+}
+main img {
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    height: 294.4px;
+}
+.eachcontent .textbox {
+    padding: 8px 0;
+    transition: all .5s;
+}
+/* pretendard만 굵기를 다르게 설정하는 방법은?? */
+.eachcontent h3 {
+    font-size: 19.2px;
+    font-weight: 900;
+    line-height: 130%;
+    padding-top: 3px;
+}
+.eachcontent h4 {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: #999999;
+}
+.eachcontent .hover {
+    width: 294.4px;
+    height: 294.4px;
+    background-color: #ebebeb;
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: all .5s;
+}
+.eachcontent>a:hover .hover {
+    opacity: .5;
+}
+.eachcontent>a:hover .textbox {
+    background-color: #ebebeb;
+    padding: 8px 9px;
+}
+.programs h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    padding-top: 9px;
+}
+.programs .eachcontent {
+    padding-bottom: 40px;
+}
+/* 보더 탑 */
+.programs, .notice, .newsletter {
+    border-top: 0.2rem solid #131313;
+    padding-top: 18px;
+}
+/* notice, newsletter 영역 */
+/* 여기서부터 수치 다시 보기 */
+.contents .NN {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+.notice, .newsletter {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+.notice .left {
+    width: 33%;
+}
+.notice .right {
+    width: 67%;
+    transform: translate(0, 5px);
+}
+.notice a {
+    color: #131313;
+    font-size: 19.2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+    position: relative;
+}
+.notice a span {
+    font-family: 'Roboto', 'Pretendard';
+    color: #999999;
+    font-size: 14.5px;
+    font-weight: 500;
+    position: relative;
+    top: -4px; left: 12px;
+}
+.newsletter .left, .newsletter .right {
+    width: 50%;
+}
+.newsletter p {
+    color: #131313;
+    font-size: 19.2px;
+    font-weight: 700;
+    transform: translate(0, -5px);
+}
+/* 폼 영역 시작*/
+/* 여기서부터 엉망;; */
+.right form > * {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    transform: translate(0, -5px);
+}
+.right form > * {
+    margin: 10px 0;
+}
+.right form p {
+    font-size: 11.8px;
+    color: #ff6464;
+    margin-top: 14px;
+    margin-bottom: 27px;
+    display: none;
+}
+.right span {
+    color: #ff6464;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    top: -2px; left: 2px;
+}
+.right input {
+    width: 100%;
+    background-color: #EBEBEB;
+    border: none;
+    padding: 11px 10px;
+    outline: none;
+}
+.right .checkbox {
+    display: flex;
+    height: 46px;
+    align-items: center;
+}
+.right input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    display: none;
+}
+.right .check {
+    width: 16px;
+    height: 16px;
+    background-color: #EBEBEB;
+}
+.right input[type="checkbox"]:checked + .check {
+    background-color: #131313;
+}
+label[for="agree"] {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333333;
+    position: relative;
+    display: flex;
+    gap: 8px;
+    justify-content: start;
+    align-items: center;
+    left: 8px;
+}
+label[for="agree"]:hover {
+    cursor: pointer;
+}
+form a {
+    display: inline;
+}
+form button {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background-color: #131313;
+    border: none;
+    color: white;
+    text-align: left;
+    padding-left: 12px;
+    position: relative;
+    font-size: 21px !important;
+    margin-bottom: 45px !important;
+}
+form button::after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%; right: 12px;
+    transform: translate(-70%, 0);
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid white;
+    border-right: 2px solid white;
+    rotate: 45deg;
+}
+form button:hover {
+    cursor: pointer;
+}
+/* 폼 영역 끝 */
+
+/* 회전 박스 */
+.rotatebox {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.rotatebox > a {
+    display: block;
+    width: 25%;
+    border: 3px solid purple;
+    position: relative;
+    overflow: hidden;
+}
+/* 반응형 정사각형 음? padding-bottom원리 모르게슷ㅁ */
+.rotatebox a:after {
+    content: "";
+    display: block;
+    padding-bottom: 100%;
+}
+.rotatebox a h2 {
+    position: absolute;
+    padding: 8px 15px;
+    z-index: 1;
+}
+.rotatebox a div {
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    left: -8px; top: -5px;
+    position: absolute;
+    background-color: rebeccapurple;
+    transform: rotate(90deg);
+    transform-origin: 0% 100%;
+    transition: all .35s;
+}
+.rotatebox a:hover div {
+    transform: translate(-1px, 0) rotate(0deg);
+    transform-origin: 0% 100%;
+}
+/* 각 박스 색상 */
+.rotatebox .border1 {
+    border-color: #ff0001;
+}
+.rotatebox a .fill1 {
+    background-color: #ff0001;
+}
+.rotatebox .border2 {
+    border-color: #ffb316;
+}
+.rotatebox a .fill2 {
+    background-color: #ffb316;
+}
+.rotatebox .border3 {
+    border-color: #67c6dd;
+}
+.rotatebox a .fill3 {
+    background-color: #67c6dd;
+}
+.rotatebox .border4 {
+    border-color: #bfbfbf;
+}
+.rotatebox a .fill4 {
+    background-color: #bfbfbf;
+}
+/* 고탑버튼 gotop */
+.gotop {
+    position: fixed;
+    right: 0px;
+    bottom: 130px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    scale: 0.85;
+}
+.gotop span {
+    position: absolute;
+    top: 17px; left: 15px;
+    width: 11px;
+    height: 11px;
+    border-top: 2px solid #131313;
+    border-left: 2px solid #131313;
+    transform: rotate(45deg);
+}
+
+/* 푸터영역 */
+.footerarea {
+    margin: 0 auto;
+}
+footer .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 0.2rem solid #131313;
+    margin: 0 32px;
+    gap: 32px;
+    padding: 15px 0;
+    
+}
+footer p {
+    font-family: 'Roboto';
+    font-size: 16.9px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+.box1 {
+    width: 16.667%;
+}
+.box2 {
+    width: 16.667%;
+}
+.box2 p:nth-child(1) {
+    margin-bottom: 3px;
+}
+.box2 a {
+    display: inline;
+    border-bottom: 1px solid #131313;
+    font-family: 'Roboto';
+    font-size: 18px;
+}
+/* 하단 사이트맵 메뉴 */
+.box3 {
+    width: 25%;
+    display: flex;
+    align-items: end;
+    position: relative;
+}
+.box3 .fs::before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 1px;
+    background-color: #131313;
+    position: absolute;
+    right: 7px; top: 50%;
+    z-index: 9;
+}
+.box3 .plus {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 1px;
+    background-color: #131313;
+    position: absolute;
+    right: 7px; top: 50%;
+    z-index: 9;
+    transform: rotate(90deg);
+}
+.box3 *:hover {
+    cursor: pointer;
+}
+.box3 > ul > li {
+    position: relative;
+    background-color: #EBEBEB;
+    width: 217px;
+    line-height: 31px;
+    padding-left: 8px;
+}
+.box3 > ul > li > h1 {
+    font-family: "Roboto Condensed", "Pretendard", sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+.box3 > ul > li > ul {
+    position: absolute;
+    z-index: 9;
+    left: 0; bottom: 31px;
+    display: none;
+}
+.box3 > ul > li > ul * {
+    font-family: 'Roboto';
+    font-size: 15px !important;
+    line-height: 30px;
+}
+
+.box3 > ul > li > ul > li {
+    background-color: #f7f8f9;
+    width: 217px;
+    padding-left: 7px;
+    font-size: 15.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #bfbfbf;
+}
+.box3 > ul > li > ul > li > ul {
+    display: none;
+}
+.box3 > ul > li > ul > li > ul > li {
+    transform: translate(-8px, 0);
+    padding-left: 24px;
+    width: 217px;
+    border-top: 1px solid #bfbfbf;
+}
+.box4 {
+    width: 16.667%;
+    display: flex;
+    font-size: 30px;
+    gap: 2px;
+}
+.box4 > a {
+    display: block;
+    text-align: center;
+    width: 36.5px;
+    height: 36.5px;
+    position: relative;
+    top: 4px;
+    transition: all .1s;
+}
+.box4 > a:hover {
+    transform: scale(1.1);
+}
+.box4 a:nth-child(1){
+    font-size: 31px;
+}
+.box4 a:nth-child(2){
+    font-size: 28px;
+}
+.box5 {
+    width: 25%;
+    text-align: right;
+}
+.box5 img {
+    width: 240px;
+    position: relative;
+    top: 4px;
+}
+.box5 img:hover {
+    cursor: pointer;
+}
